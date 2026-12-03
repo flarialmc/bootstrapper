@@ -9,15 +9,12 @@ jobs:
   checkout:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout the repository.
-        uses: actions/checkout@v4
-
       - name: Check if a build should be released.
         env:
-            GH_TOKEN: ${{ github.token }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         shell: bash
         run: |
-          if [[ "${{ github.event.head_commit.message }}" != *"release:"* ]]; then
+          if [[ "$COMMIT_MESSAGE" != *"release:"* ]]; then
             exit 1
           fi
   build:
@@ -66,4 +63,4 @@ jobs:
           cp "D:/a/bootstrapper/bootstrapper/src/bin/vcruntime140_1.dll" "./dll/bootstrapper.dll"
           git add "dll/bootstrapper.dll"
           git commit -a -m "Update Flarial Client Bootstrapper"
-          git push origin main 
+          git push origin main
